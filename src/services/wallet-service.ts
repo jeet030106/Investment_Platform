@@ -94,4 +94,39 @@ export class WalletService {
             reserved_balance: "0",
         });
     }
+
+    async getWallet(userId: string) {
+        const wallet = await this.walletRepository.getByUserId(userId);
+
+        if (!wallet) {
+            throw new Error("Wallet not found");
+        }
+
+        const availableBalance =
+            Number(wallet.balance) - Number(wallet.reserved_balance);
+
+        return {
+            ...wallet,
+            available_balance: availableBalance,
+        };
+    }
+
+    async getWalletHistory(
+        walletId: string,
+        userId: string,
+        limit: number,
+        offset: number
+    ) {
+        const wallet = await this.walletRepository.getById(walletId, userId);
+
+        if (!wallet) {
+            throw new Error("Wallet not found");
+        }
+
+        return this.walletTransactionRepository.getAll(
+            walletId,
+            limit,
+            offset
+        );
+    }
 }
