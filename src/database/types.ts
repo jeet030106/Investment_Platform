@@ -54,6 +54,48 @@ export interface WatchlistStocks {
     stock_id: string;
 }
 
+export const walletTransactionStatuses = [
+    "pending",
+    "completed",
+    "failed",
+] as const;
+
+export type WalletTransactionStatus =
+    (typeof walletTransactionStatuses)[number];
+
+export const walletTransactionTypes = [
+    "deposit",
+    "withdrawal",
+    "order_reserve",
+    "order_release",
+    "trade_debit",
+    "trade_credit",
+] as const;
+
+export type WalletTransactionType =
+    (typeof walletTransactionTypes)[number];
+
+export interface Wallets {
+    wallet_id: Generated<string>;
+    user_id: string;
+    currency: string;
+    balance: ColumnType<string, number | string, number | string>;
+    reserved_balance: ColumnType<string, number | string, number | string>;
+    created_at: Generated<Timestamp>;
+    updated_at: Generated<Timestamp>;
+}
+
+export interface WalletTransactions {
+    wallet_transaction_id: Generated<string>;
+    wallet_id: string;
+    type: WalletTransactionType;
+    amount: ColumnType<string, number | string, number | string>;
+    status: Generated<WalletTransactionStatus>;
+    reference_id: string | null;
+    description: string | null;
+    created_at: Generated<Timestamp>;
+}
+
 // -- Step 3 -- 
 // Create an interface that will be representing the structure of the DB
 export interface Database {
@@ -62,4 +104,6 @@ export interface Database {
     "stock_prices": StockPrices,
     "watchlists": Watchlists,
     "watchlist_stocks": WatchlistStocks
+    "wallets": Wallets,
+    "wallet_transactions": WalletTransactions
 }
