@@ -4,3 +4,4 @@ export { searchStocks, listStocks, getStockDetails } from "./stock-controller.js
 export { getPriceHistory } from "./stock-price-controller.js"
 export {getAllWatchlists,getWatchlistById,createWatchlist,updateWatchlist,deleteWatchlist,addStocksToWatchlist,removeStocksFromWatchlist,
 } from "./watchlist-controller.js";
+export { deposit, withdraw } from "./wallet-controller.js";

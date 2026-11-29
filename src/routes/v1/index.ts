@@ -3,6 +3,7 @@ import { createUser, getUser } from "../../controllers/user-controller.js";
 import authRouter from "./auth/index.js"
 import stockRouter from "./stocks/index.js"
 import watchlistRouter from "./watchlist/index.js"
+import walletRouter from "./wallet/index.js"
 const router = Router();
 
 
@@ -15,4 +16,5 @@ router.get("/users/:id", getUser);
 router.use("/auth", authRouter);
 router.use("/stock", stockRouter)
 router.use("/watchlist", watchlistRouter)
+router.use("/wallet", walletRouter)
 export default router;

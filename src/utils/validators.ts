@@ -269,3 +269,9 @@ export function isValidTejHqSnapshotResponse(
         );
     });
 }
+
+export const isValidAmount = (amount: string | number): boolean => {
+    const value = String(amount);
+
+    return /^\d+(\.\d{1,2})?$/.test(value) && Number(value) > 0;
+};
