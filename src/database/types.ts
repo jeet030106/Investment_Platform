@@ -96,14 +96,90 @@ export interface WalletTransactions {
     created_at: Generated<Timestamp>;
 }
 
+
+export const orderStatuses = [
+    "pending",
+    "open",
+    "partially_filled",
+    "filled",
+    "cancelled",
+    "rejected",
+    "expired"
+] as const;
+
+
+export const orderSides = [
+    "buy",
+    "sell"
+] as const;
+
+
+export const orderTypes = [
+    "market",
+    "limit"
+] as const;
+
+export const orderValidities = [
+    "day",
+    "gtc"
+] as const;
+
+
+export type OrderStatus = (typeof orderStatuses)[number];
+export type OrderSide = (typeof orderSides)[number];
+export type OrderType = (typeof orderTypes)[number];
+export type OrderValidity = (typeof orderValidities)[number];
+
+export interface Orders {
+    order_id: Generated<string>;
+    user_id: string;
+    stock_id: string;
+    order_type: OrderType;
+    side: OrderSide;
+    quantity: number;
+    filled_quantity: Generated<number>;
+    price: ColumnType<string | null, number | string | null, number | string | null>;
+    average_price: ColumnType<string | null, number | string | null, number | string | null>;
+    status: Generated<OrderStatus>;
+    validity: Generated<OrderValidity>;
+    created_at: Generated<Timestamp>;
+    updated_at: Generated<Timestamp>;
+    expires_at: Timestamp | null;
+}
+
+export interface OrderExecutions {
+    execution_id: Generated<string>;
+    order_id: string;
+    quantity: number;
+    price: ColumnType<string, number | string, number | string>;
+    executed_at: Generated<Timestamp>;
+}
+
+export interface Portfolios {
+    portfolio_id: Generated<string>;
+    user_id: string;
+    stock_id: string;
+    quantity: Generated<number>;
+    reserved_quantity: Generated<number>;
+    average_buy_price: ColumnType<string, number | string, number | string>;
+    created_at: Generated<Timestamp>;
+    updated_at: Generated<Timestamp>;
+}
+
+
+
 // -- Step 3 -- 
 // Create an interface that will be representing the structure of the DB
 export interface Database {
     "users": Users,
     "stocks": Stocks,
-    "stock_prices": StockPrices,
+    "stock_prices": StockPrices
     "watchlists": Watchlists,
     "watchlist_stocks": WatchlistStocks
     "wallets": Wallets,
     "wallet_transactions": WalletTransactions
+    "orders": Orders,
+    "order_executions": OrderExecutions
+    "portfolios": Portfolios
+
 }
