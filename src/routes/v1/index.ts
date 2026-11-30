@@ -4,6 +4,7 @@ import authRouter from "./auth/index.js"
 import stockRouter from "./stocks/index.js"
 import watchlistRouter from "./watchlist/index.js"
 import walletRouter from "./wallet/index.js"
+import portfolioRouter from "./portfolio/index.js"
 const router = Router();
 
 
@@ -17,4 +18,5 @@ router.use("/auth", authRouter);
 router.use("/stock", stockRouter)
 router.use("/watchlist", watchlistRouter)
 router.use("/wallet", walletRouter)
+router.use("/portfolio", portfolioRouter)
 export default router;
